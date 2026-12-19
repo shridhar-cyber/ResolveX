@@ -3,7 +3,10 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const authRoutes = require("./routes/authRoutes");
+
+const ticketRoutes = require("./routes/ticketRoutes");
 const app = express();
+
 
 // Security middleware
 app.use(helmet());
@@ -30,6 +33,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/tickets", ticketRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {
