@@ -7,6 +7,7 @@ const {
     getTickets,
     getTicketById,
     updateTicketStatus,
+    assignTicket,
 } = require("../controllers/ticketController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -23,5 +24,7 @@ router.get("/", getTickets);
 router.get("/:id", getTicketById);
 
 router.patch("/:id/status", updateTicketStatus);
+
+router.patch("/:id/assign", assignTicket);
 
 module.exports = router;
