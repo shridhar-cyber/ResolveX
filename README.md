@@ -35,6 +35,12 @@ CodeZero was included in the development workflow as an AI coding assistant. It 
 
 ChatGPT was also used throughout development for implementation guidance, debugging and improving different parts of the application. Code changes were applied and tested locally during development.
 
+## System Architecture
+
+The following diagram illustrates the overall architecture of ResolveX, including the React frontend, Express backend, authentication flow, application modules, and MongoDB database.
+
+![ResolveX System Architecture](docs/architecture.png)
+
 ## Project Structure
 
 ```text
