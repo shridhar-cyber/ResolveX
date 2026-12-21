@@ -1,80 +1,182 @@
-# ResolveX – IT Service Desk & Issue Management Platform
+# ResolveX – IT Service Desk Management System
 
-ResolveX is a MERN-stack web application designed to help organizations manage technical issues through a centralized ticket management system.
+ResolveX is a MERN stack project that I built to make IT support requests easier to manage.
 
-Employees can report issues, support agents can manage and resolve tickets, and administrators can oversee support operations.
+In many organizations, employees face technical problems such as network issues, software errors or hardware failures. ResolveX provides a common platform where employees can report these problems, support agents can work on them, and administrators can manage the overall process.
 
-## Planned Features
+## Features
 
-- Role-based access for Employees, Agents, and Admins
-- Secure registration and login using JWT
-- Ticket creation, assignment, and status tracking
-- Priority management and SLA tracking
-- Comments and ticket activity history
-- Admin dashboard and support analytics
+- **User Login:** Secure login with different access levels for employees, agents and admins.
+- **Create Tickets:** Employees can report technical issues by providing a title, description, category and priority.
+- **Ticket Assignment:** Admins can assign tickets to support agents.
+- **Track Progress:** Users can follow ticket statuses from Open to Assigned, In Progress, Resolved and Closed.
+- **Comments:** Employees and support staff can communicate through ticket comments. Internal comments are restricted to support staff.
+- **Notifications:** Notifications for important ticket updates.
+- **Activity History:** Important ticket actions are recorded.
+- **SLA Tracking:** Deadlines are assigned based on ticket priority, and overdue tickets are highlighted.
+- **Search and Filters:** Search tickets and filter them by status and priority.
+- **Role-Based Dashboards:** Each user sees information relevant to their role.
 
-## Technology Stack
+## Technologies Used
 
-- **Frontend:** React, Vite, Tailwind CSS
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB, Mongoose
-- **Authentication:** JWT, bcrypt
+| Part | Technology |
+|---|---|
+| Frontend | React.js, Vite, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| API Requests | Axios |
+| Icons | Lucide React |
+| Development Tools | VS Code, Git, GitHub |
+
+## AI-Assisted Development
+
+CodeZero was included in the development workflow as an AI coding assistant. It was used to explore coding assistance and development tasks.
+
+ChatGPT was also used throughout development for implementation guidance, debugging and improving different parts of the application. Code changes were applied and tested locally during development.
 
 ## Project Structure
 
 ```text
 ResolveX/
-├── client/          # React frontend
-├── server/          # Express backend
+├── client/                 # React frontend
+│   ├── public/
+│   └── src/
+│       ├── context/
+│       ├── pages/
+│       ├── services/
+│       ├── App.jsx
+│       └── index.css
+│
+├── server/                 # Express backend
 │   └── src/
 │       ├── config/
 │       ├── controllers/
 │       ├── middleware/
 │       ├── models/
 │       ├── routes/
-│       └── utils/
-├── docs/            # Project documentation
+│       ├── seed/
+│       ├── utils/
+│       ├── app.js
+│       └── server.js
+│
 └── README.md
 ```
 
-## Current Progress
+## How to Run the Project
 
-- [x] Backend setup
-- [x] MongoDB connection
-- [x] User model and password hashing
-- [x] JWT authentication
-- [x] Registration and login APIs
-- [x] Protected user profile API
-- [ ] Ticket management
-- [ ] Role-based dashboards
-- [ ] Frontend integration
-- [ ] Testing and documentation
+### Requirements
 
-## Running the Backend
+- Node.js and npm
+- MongoDB
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/shridhar-cyber/ResolveX.git
+cd ResolveX
+```
+
+### 2. Start the Backend
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside `server/`:
+Create a `.env` file inside the `server` folder and add the required configuration:
 
 ```env
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/resolvex
-CLIENT_URL=http://localhost:5173
-JWT_SECRET=your_secure_random_secret
-NODE_ENV=development
+JWT_SECRET=your_secret_key
+MONGO_URI=your_mongodb_connection_string
+
+ADMIN_NAME=Admin
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=your_password
+
+AGENT_NAME=Agent
+AGENT_EMAIL=agent@example.com
+AGENT_PASSWORD=your_password
 ```
 
-Start the development server:
+Use the MongoDB variable name expected by the backend configuration. Keep actual credentials private.
+
+Create the initial admin and agent accounts:
+
+```bash
+node src/seed/seedUsers.js
+```
+
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-Health check: `http://localhost:5000/api/health`
+### 3. Start the Frontend
 
-## Project Status
+Open another terminal:
 
-Currently under active development.
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the local URL shown by Vite, usually:
+
+`http://localhost:5173`
+
+The backend normally runs at:
+
+`http://localhost:5000`
+
+## Ticket Workflow
+
+```text
+Open
+  ↓
+Assigned
+  ↓
+In Progress
+  ↓
+Resolved
+  ↓
+Closed
+```
+
+Tickets can also be reopened if the issue needs further attention.
+
+## Testing
+
+I manually checked the main application workflows, including:
+
+- Login for different user roles.
+- Creating and viewing tickets.
+- Assigning tickets to agents.
+- Updating ticket status.
+- Adding public and internal comments.
+- Notifications and activity tracking.
+- SLA deadlines and overdue indicators.
+- Searching and filtering tickets.
+
+## Future Improvements
+
+- Email notifications.
+- More detailed reports and analytics.
+- Automated ticket assignment.
+- Expanded automated test coverage.
+- Cloud deployment.
+
+## About
+
+**Developed by:** Shridhar Chavan
+
+- [GitHub](https://github.com/shridhar-cyber)
+- [LinkedIn](https://www.linkedin.com/in/shridhar-chavan-41bb773a4)
+
+**Project Repository:** [ResolveX](https://github.com/shridhar-cyber/ResolveX)
+
+ResolveX was built as a practical project to understand how a full-stack application works, from frontend development and backend APIs to database management and user authentication.
