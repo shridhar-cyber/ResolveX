@@ -39,7 +39,7 @@ ChatGPT was also used throughout development for implementation guidance, debugg
 
 The following diagram illustrates the overall architecture of ResolveX, including the React frontend, Express backend, authentication flow, application modules, and MongoDB database.
 
-![ResolveX System Architecture](docs/architecture.png)
+![ResolveX System Architecture](docs/ResolveX%20%E2%80%93%20System%20Architecture.png)
 
 ## Project Structure
 
